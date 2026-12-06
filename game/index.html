@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSE — the word-chain duel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">FUSE</span>
+      <span class="brand-sub">the word-chain duel</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">LINKS</span><span class="stat-value" id="stat-links">0</span></div>
+      <div class="stat"><span class="stat-label">MULTIPLIER</span><span class="stat-value accent" id="stat-multi">x1</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span class="stat-value" id="stat-best">0</span></div>
+    </div>
+  </header>
+
+  <section id="fuse-row" aria-label="The burning fuse">
+    <div id="rope-zone">
+      <div id="rope"></div>
+      <div id="spark"></div>
+    </div>
+    <div id="dynamite" aria-hidden="true"><i></i><i></i><i></i><span>TNT</span></div>
+    <div id="fuse-clock"><span id="fuse-seconds">60</span><small>sec left</small></div>
+  </section>
+
+  <section id="banned-banner">
+    <span class="banned-tag">BANNED LETTER</span>
+    <span id="banned-letter">S</span>
+    <span class="banned-text">A word containing it scores <b>DOUBLE</b> — but burns <b>5 sec</b> of fuse the moment it lands.</span>
+  </section>
+
+  <main id="play-area">
+    <div id="current-panel">
+      <div class="panel-label">THE CHAIN SAYS</div>
+      <div id="current-word">PLANET</div>
+      <div id="next-hint">Your word must start with <span id="next-letter">T</span></div>
+    </div>
+
+    <div id="chain-panel">
+      <div class="panel-label">YOUR CHAIN</div>
+      <div id="chain"></div>
+    </div>
+
+    <div id="feedback" aria-live="polite">Type a word and press ENTER — every link buys back fuse.</div>
+
+    <form id="entry-form" autocomplete="off">
+      <input id="word-input" type="text" placeholder="Type a word…" aria-label="Your next word" spellcheck="false">
+      <button id="link-button" type="submit">LINK IT</button>
+    </form>
+
+    <div id="popup-layer"></div>
+  </main>
+
+  <section id="title-screen" class="overlay">
+    <div class="card title-card">
+      <div class="title-fuse" aria-hidden="true"><span class="title-rope"></span><span class="title-spark"></span><span class="title-tnt">TNT</span></div>
+      <h1>FUSE</h1>
+      <p class="tagline">The word-chain duel against a burning fuse.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Follow the chain.</b> Each word must <b>start with the last letter</b> of the word before it. PLANET ends in T, so TIGER can follow.</li>
+          <li><b>Beat the fuse.</b> The fuse burns down in real time. Every word you link <b>buys back seconds</b> — one per letter. Long words buy more time.</li>
+          <li><b>No repeats.</b> A word can be played only once per round. When the spark reaches the dynamite — <b>BOOM</b>, round over.</li>
+        </ol>
+        <div class="twist">
+          <h3>THE TWISTS</h3>
+          <p><b>Banned letter:</b> one letter is banned each round. A word containing it scores <b>DOUBLE</b> — but burns <b>5 sec</b> of fuse on the spot. Greed or safety: your call.</p>
+          <p><b>Chain multiplier:</b> every 5 links your multiplier climbs — x2, x3, x4… Long chains score big.</p>
+        </div>
+        <p class="controls">CONTROLS: type a word, press <b>ENTER</b> or click <b>LINK IT</b>. Mouse or keyboard — both work.</p>
+      </div>
+      <button id="start-button" class="big-button" type="button">LIGHT THE FUSE</button>
+    </div>
+  </section>
+
+  <section id="over-screen" class="overlay hidden">
+    <div class="card over-card">
+      <div class="boom">BOOM!</div>
+      <p class="tagline">The spark reached the dynamite.</p>
+      <div class="final-stats">
+        <div class="final-stat"><span class="stat-label">FINAL SCORE</span><span class="final-value" id="final-score">0</span></div>
+        <div class="final-stat"><span class="stat-label">LINKS FORGED</span><span class="final-value" id="final-links">0</span></div>
+        <div class="final-stat"><span class="stat-label">BEST WORD</span><span class="final-value word" id="final-word">—</span></div>
+      </div>
+      <div class="panel-label">THE CHAIN YOU BUILT</div>
+      <div id="final-chain"></div>
+      <button id="again-button" class="big-button" type="button">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
