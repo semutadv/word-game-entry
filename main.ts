@@ -1,4 +1,4 @@
-// main.ts — FUSE's hand-in (Node 22, standard library only). The game itself is the static
+// main.ts — BACKWORDS' hand-in (Node 22, standard library only). The game itself is the static
 // page under game/; this program copies game/ and screenshots/ into /output and writes
 // /output/dossier.json with the vendored make.fun library, byte for byte as the gate rebuilds
 // it. Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:

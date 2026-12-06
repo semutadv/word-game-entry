@@ -3,102 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUSE — the word-chain duel</title>
+<title>BACKWORDS — the backwards word game</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <header id="topbar">
-    <div class="brand">
-      <span class="brand-mark">FUSE</span>
-      <span class="brand-sub">the word-chain duel</span>
+<main id="app">
+
+  <!-- Heads-up display: score, streak flame, lives, level — always visible. -->
+  <header id="hud">
+    <div class="hud-box">
+      <span class="hud-label">SCORE</span>
+      <span id="score" class="hud-value">0</span>
     </div>
-    <div class="stats">
-      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="stat-score">0</span></div>
-      <div class="stat"><span class="stat-label">LINKS</span><span class="stat-value" id="stat-links">0</span></div>
-      <div class="stat"><span class="stat-label">MULTIPLIER</span><span class="stat-value accent" id="stat-multi">x1</span></div>
-      <div class="stat"><span class="stat-label">BEST</span><span class="stat-value" id="stat-best">0</span></div>
+    <div class="hud-box" id="streak-box">
+      <span class="hud-label">STREAK</span>
+      <span id="streak" class="hud-value">0</span>
+      <span id="flame" class="flame" hidden>&#128293; <span id="multiplier">&times;1</span></span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">LEVEL</span>
+      <span id="level" class="hud-value">1</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">LIVES</span>
+      <span id="lives" class="hud-value hearts">&#9829;&#9829;&#9829;</span>
     </div>
   </header>
 
-  <section id="fuse-row" aria-label="The burning fuse">
-    <div id="rope-zone">
-      <div id="rope"></div>
-      <div id="spark"></div>
-    </div>
-    <div id="dynamite" aria-hidden="true"><i></i><i></i><i></i><span>TNT</span></div>
-    <div id="fuse-clock"><span id="fuse-seconds">60</span><small>sec left</small></div>
+  <!-- The track: reversed words slide in from the right toward the wall. -->
+  <section id="stage">
+    <div id="wall" aria-hidden="true"><span>THE<br>WALL</span></div>
+    <div id="track"></div>
+    <div id="burst-layer" aria-hidden="true"></div>
   </section>
 
-  <section id="banned-banner">
-    <span class="banned-tag">BANNED LETTER</span>
-    <span id="banned-letter">S</span>
-    <span class="banned-text">A word containing it scores <b>DOUBLE</b> — but burns <b>5 sec</b> of fuse the moment it lands.</span>
+  <!-- The typing line: what the player types, and the game's verdict on it. -->
+  <section id="console">
+    <div id="feedback" role="status">Type the word the right way round before it hits the wall.</div>
+    <label id="type-line">
+      <span id="type-prompt">&gt;</span>
+      <input id="answer" type="text" autocomplete="off" autocapitalize="none"
+             spellcheck="false" placeholder="type the word forwards&hellip;" disabled>
+    </label>
+    <div id="hint">The word on the track is spelled <b>backwards</b> &mdash; read it right-to-left, then type it forwards.</div>
   </section>
 
-  <main id="play-area">
-    <div id="current-panel">
-      <div class="panel-label">THE CHAIN SAYS</div>
-      <div id="current-word">PLANET</div>
-      <div id="next-hint">Your word must start with <span id="next-letter">T</span></div>
-    </div>
-
-    <div id="chain-panel">
-      <div class="panel-label">YOUR CHAIN</div>
-      <div id="chain"></div>
-    </div>
-
-    <div id="feedback" aria-live="polite">Type a word and press ENTER — every link buys back fuse.</div>
-
-    <form id="entry-form" autocomplete="off">
-      <input id="word-input" type="text" placeholder="Type a word…" aria-label="Your next word" spellcheck="false">
-      <button id="link-button" type="submit">LINK IT</button>
-    </form>
-
-    <div id="popup-layer"></div>
-  </main>
-
+  <!-- Title + how to play: the rules, controls and twist, on screen. -->
   <section id="title-screen" class="overlay">
-    <div class="card title-card">
-      <div class="title-fuse" aria-hidden="true"><span class="title-rope"></span><span class="title-spark"></span><span class="title-tnt">TNT</span></div>
-      <h1>FUSE</h1>
-      <p class="tagline">The word-chain duel against a burning fuse.</p>
-      <div class="howto">
-        <h2>HOW TO PLAY</h2>
-        <ol>
-          <li><b>Follow the chain.</b> Each word must <b>start with the last letter</b> of the word before it. PLANET ends in T, so TIGER can follow.</li>
-          <li><b>Beat the fuse.</b> The fuse burns down in real time. Every word you link <b>buys back seconds</b> — one per letter. Long words buy more time.</li>
-          <li><b>No repeats.</b> A word can be played only once per round. When the spark reaches the dynamite — <b>BOOM</b>, round over.</li>
-        </ol>
-        <div class="twist">
-          <h3>THE TWISTS</h3>
-          <p><b>Banned letter:</b> one letter is banned each round. A word containing it scores <b>DOUBLE</b> — but burns <b>5 sec</b> of fuse on the spot. Greed or safety: your call.</p>
-          <p><b>Chain multiplier:</b> every 5 links your multiplier climbs — x2, x3, x4… Long chains score big.</p>
-        </div>
-        <p class="controls">CONTROLS: type a word, press <b>ENTER</b> or click <b>LINK IT</b>. Mouse or keyboard — both work.</p>
-      </div>
-      <button id="start-button" class="big-button" type="button">LIGHT THE FUSE</button>
+    <h1 id="game-title">BACK<span>WORDS</span></h1>
+    <p class="tagline">Every word arrives spelled <b>backwards</b>. Read it in reverse, type it forwards &mdash; before it slams into the wall.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li><b>SEE</b> &mdash; a word slides in spelled backwards: <span class="demo-word">NEDRAG</span></li>
+        <li><b>READ</b> &mdash; flip it in your head: NEDRAG is really <b>GARDEN</b>.</li>
+        <li><b>TYPE</b> &mdash; type the word <b>forwards</b> on your keyboard and it bursts: points for every letter.</li>
+        <li><b>BEWARE THE WALL</b> &mdash; a word that reaches the wall costs you one of your 3 lives.</li>
+        <li><b>STREAK FLAME</b> &mdash; 4 correct words in a row light the flame: &times;2 points. Keep it burning for &times;3, &times;4, up to &times;5. One miss and the flame dies.</li>
+        <li><b>SPEED &amp; BLUR</b> &mdash; every 8 words burst raises the level: words slide faster and arrive blurrier. How long can you read backwards?</li>
+      </ul>
     </div>
+    <button id="start-button" class="big-button" type="button">START READING BACKWARDS</button>
+    <p class="controls-note">Controls: your keyboard is the whole controller &mdash; just type. Click START, then type each word forwards.</p>
   </section>
 
-  <section id="over-screen" class="overlay hidden">
-    <div class="card over-card">
-      <div class="boom">BOOM!</div>
-      <p class="tagline">The spark reached the dynamite.</p>
-      <div class="final-stats">
-        <div class="final-stat"><span class="stat-label">FINAL SCORE</span><span class="final-value" id="final-score">0</span></div>
-        <div class="final-stat"><span class="stat-label">LINKS FORGED</span><span class="final-value" id="final-links">0</span></div>
-        <div class="final-stat"><span class="stat-label">BEST WORD</span><span class="final-value word" id="final-word">—</span></div>
-      </div>
-      <div class="panel-label">THE CHAIN YOU BUILT</div>
-      <div id="final-chain"></div>
-      <button id="again-button" class="big-button" type="button">PLAY AGAIN</button>
-    </div>
+  <!-- Game over: the round's end, with the score and a way back in. -->
+  <section id="gameover-screen" class="overlay" hidden>
+    <h1 class="over-title">THE WALL WINS</h1>
+    <p class="tagline">Three words slipped past you. Here is how your backwards reading went:</p>
+    <dl id="final-stats">
+      <div><dt>FINAL SCORE</dt><dd id="final-score">0</dd></div>
+      <div><dt>WORDS BURST</dt><dd id="final-burst">0</dd></div>
+      <div><dt>BEST STREAK</dt><dd id="final-streak">0</dd></div>
+      <div><dt>LEVEL REACHED</dt><dd id="final-level">1</dd></div>
+    </dl>
+    <button id="again-button" class="big-button" type="button">PLAY AGAIN</button>
   </section>
 
-  <p id="status" role="status" aria-live="polite"></p>
-</div>
-<script type="module" src="./src/main.js"></script>
+</main>
+<script type="module" src="game.js"></script>
 </body>
 </html>

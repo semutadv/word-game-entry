@@ -1,4 +1,4 @@
-// serve.ts — a pocket static server for game/, so FUSE can be played and photographed locally
+// serve.ts — a pocket static server for game/, so BACKWORDS can be played and photographed locally
 // with no build step: `node serve.ts` (or `node serve.ts --port 8090`), then open the page it
 // prints. It serves only files inside game/, with the content types a browser game needs, and
 // nothing else: a development convenience, not a public web server.
@@ -61,5 +61,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`FUSE is lit at http://localhost:${port}`);
+  console.log(`BACKWORDS is on the track at http://localhost:${port}`);
 });
